@@ -1,6 +1,6 @@
 # k-identity-totp
 
-K0492 · 动态验证码验证 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0492 · 动态验证码验证 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 6238 TOTP 动态验证码计算与防重放校验：支持时间步长、漂移窗口 (-w..+w) 及单步单次防重放保护。
 
@@ -11,7 +11,7 @@ RFC 6238 TOTP 动态验证码计算与防重放校验：支持时间步长、漂
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_totp;`：
 
 ```sh
-k add kense-labs/k-identity-totp --version "^0.1.0"
+k add kense-labs/k-identity-totp --version "^0.1.1"
 k lock
 k audit
 ```
