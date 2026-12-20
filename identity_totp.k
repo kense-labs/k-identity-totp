@@ -1,6 +1,6 @@
 namespace identity_totp;
 import std;
-import .internal.core;
+import .internal.identity_totp_core;
 
 struct TotpState {
     step_sec:       i64 = 30,
@@ -31,7 +31,7 @@ fn totp_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn compute_code(secret: const u8[:], now_sec: i64, step_sec: i64) -> i64 {
-    return core::generate_otp(secret, now_sec / step_sec);
+    return identity_totp_core::generate_otp(secret, now_sec / step_sec);
 }
 
 fn check_code(st: TotpState&, secret: const u8[:], code: i64, now_sec: i64) -> TotpResult {
@@ -45,7 +45,7 @@ fn check_code(st: TotpState&, secret: const u8[:], code: i64, now_sec: i64) -> T
     var delta = -st.window;
     while delta <= st.window {
         let cand_step = base_step + delta;
-        if cand_step >= 0 && core::generate_otp(secret, cand_step) == code {
+        if cand_step >= 0 && identity_totp_core::generate_otp(secret, cand_step) == code {
             if cand_step <= st.last_used_step {
                 return TotpResult { ok: false, rc: 4, matched_step: cand_step, drift: delta };
             }

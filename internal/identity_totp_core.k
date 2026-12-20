@@ -1,4 +1,4 @@
-namespace core;
+namespace identity_totp_core;
 import std;
 
 // Keyed 64-bit SipHash-style mixing PRF over secret + counter -> 6-digit OTP (0..999999)
