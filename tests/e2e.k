@@ -20,5 +20,16 @@ fn main() {
     let c11 = identity_totp::compute_code("JBSWY3DPEHPK3PXP", 330, 30);
     let r2 = identity_totp::check_code(st, "JBSWY3DPEHPK3PXP", c11, 315);
     assert(r2.ok && r2.matched_step == 11 && r2.drift == 1);
+    // diagnostic coverage
+    assert(identity_totp::totp_diagnostic(0) == "ok");
+    assert(identity_totp::totp_diagnostic(1) == "invalid_secret_or_timestamp");
+    assert(identity_totp::totp_diagnostic(2) == "invalid_totp_code_range");
+    assert(identity_totp::totp_diagnostic(3) == "totp_code_mismatch");
+    assert(identity_totp::totp_diagnostic(4) == "totp_code_replay_rejected");
+    assert(identity_totp::totp_diagnostic(99) == "unknown_totp_error");
+    assert(identity_totp::totp_diagnostic(-1) == "unknown_totp_error");
+    // edge coverage
+    let e0 = identity_totp::check_code(st, "short", c10, 305);
+    assert(!e0.ok && e0.rc == 1 && identity_totp::totp_diagnostic(e0.rc) == "invalid_secret_or_timestamp");
     print("E2E OK");
 }
