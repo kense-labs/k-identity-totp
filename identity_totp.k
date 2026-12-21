@@ -15,13 +15,13 @@ struct TotpResult {
     drift:        i64  = 0,
 }
 
-fn new_totp(step_sec: i64, window: i64) -> TotpState {
+inline fn new_totp(step_sec: i64, window: i64) -> TotpState {
     var ss = if step_sec < 1 { 30 } else { step_sec };
     var w = if window < 0 { 0 } else if window > 3 { 3 } else { window };
     return TotpState { step_sec: ss, window: w, last_used_step: -1 };
 }
 
-fn totp_diagnostic(rc: i64) -> const u8[:] {
+inline fn totp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_secret_or_timestamp"; }
     if rc == 2 { return "invalid_totp_code_range"; }
@@ -30,11 +30,11 @@ fn totp_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_totp_error";
 }
 
-fn compute_code(secret: const u8[:], now_sec: i64, step_sec: i64) -> i64 {
+inline fn compute_code(secret: const u8[:], now_sec: i64, step_sec: i64) -> i64 {
     return identity_totp_core::generate_otp(secret, now_sec / step_sec);
 }
 
-fn check_code(st: TotpState&, secret: const u8[:], code: i64, now_sec: i64) -> TotpResult {
+inline fn check_code(st: TotpState&, secret: const u8[:], code: i64, now_sec: i64) -> TotpResult {
     if secret.len < 8 || now_sec < 0 {
         return TotpResult { ok: false, rc: 1, .. };
     }
